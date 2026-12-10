@@ -142,10 +142,6 @@ export function SiteFooter() {
           <p>{t("Kitchen, desk and outdoors, made in small batches and built to be mended.")}</p>
         </section>
 
-        <p className="foot-top">
-          <a href="#top">{t("Back to top")}</a>
-        </p>
-
         <div className="foot-meta">
           <PaymentMarks />
         </div>
