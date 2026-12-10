@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { api, type Product } from "../api/client";
+import { RENDERS } from "../data/renders";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { categoryName, itemText, useI18n } from "../i18n";
 import { CartIcon, HeartIcon, SearchIcon, UserIcon } from "./icons";
-import { ItemArt } from "./ItemArt";
 
 const CATEGORY_LINKS = [
   { name: "Kitchen", blurb: "Cast iron, carbon steel, stoneware" },
@@ -222,7 +222,7 @@ export function SiteHeader() {
                 <li key={item._id}>
                   <Link to={`/product/${item.slug}`} onClick={() => setMegaOpen(false)}>
                     <span className="mega-thumb" aria-hidden="true">
-                      {item.art ? <ItemArt art={item.art} /> : null}
+                      {item.art ? <img src={RENDERS[item.art]} alt="" loading="lazy" /> : null}
                     </span>
                     <span className="mega-name">{itemText(item.slug, locale, item).name}</span>
                     <span className="mega-blurb mono">{money(item.price)}</span>
