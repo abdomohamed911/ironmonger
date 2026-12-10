@@ -27,7 +27,7 @@ and the page the licence was checked on.
 | Mechanical Pencil, 0.5 mm | `web/src/assets/photos/crop/pencil.jpg` | Tara Winstead | https://www.pexels.com/photo/8386693/ |
 | Waxed Canvas Tote | `web/src/assets/photos/crop/tote.jpg` | Michael Burrows | https://www.pexels.com/photo/7129196/ |
 | Leather Card Wallet | `web/src/assets/photos/crop/wallet.jpg` | Gül Işık | https://www.pexels.com/photo/27467367/ |
-| Weekender Duffel | `web/src/assets/photos/crop/duffel.jpg` | Erik Mclean | https://www.pexels.com/photo/5120082/ |
+| Weekender Duffel | `web/src/assets/photos/crop/duffel.jpg` | Mikhail Nilov | https://www.pexels.com/photo/27793087/ |
 | Wool Camp Blanket | `web/src/assets/photos/crop/blanket.jpg` | qiana zhang | https://www.pexels.com/photo/11125918/ |
 | Canvas Rucksack | `web/src/assets/photos/crop/rucksack.jpg` | Ivan S | https://www.pexels.com/photo/9630186/ |
 | Folding Camp Stool | `web/src/assets/photos/crop/stool.jpg` | Yusron El Jihan | https://www.pexels.com/photo/10513798/ |
