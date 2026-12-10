@@ -1779,3 +1779,21 @@ main {
   height: 100%;
   object-fit: cover;
 }
+
+/* The open shop menu pushes the page down instead of covering the band under it,
+   at every width. As an overlay it clipped the top of the carousel's buttons. */
+.shop-header.is-menu-open .mega {
+  position: static;
+  max-height: min(27vh, calc(100vh - 132px));
+  min-height: 0;
+  overflow: auto;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+/* The header sits above the hero and the bands, so the open panel is never painted under them. */
+.shop-header {
+  z-index: 120;
+}
