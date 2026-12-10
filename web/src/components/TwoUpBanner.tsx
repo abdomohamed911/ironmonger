@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import { ArrowIcon } from "./icons";
-import { RENDERS_DARK } from "../data/rendersDark";
+import { PHOTOS } from "../data/photos";
 
 interface Tile {
   eyebrow: string;
@@ -39,7 +39,7 @@ export function TwoUpBanner() {
       {TILES.map((tile) => (
         <Link className="two-up-tile" key={tile.to} to={tile.to}>
           <span className="two-up-art" aria-hidden="true">
-            <img src={RENDERS_DARK[tile.art]} alt="" loading="lazy" />
+            <img src={PHOTOS[tile.art]} alt="" loading="lazy" width={900} height={1125} />
           </span>
           <span className="two-up-copy">
             <span className="two-up-eyebrow">{t(tile.eyebrow)}</span>
