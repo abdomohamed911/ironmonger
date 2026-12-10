@@ -1,4 +1,5 @@
 import type { ArtKey } from "./catalogue";
+import { PHOTOS } from "./photos";
 
 import skillet from "../assets/renders/skillet.png";
 import knife from "../assets/renders/knife.png";
@@ -20,7 +21,7 @@ import stool from "../assets/renders/stool.png";
 import cup from "../assets/renders/cup.png";
 
 /** One still per piece, baked from the same 3D stage the hero uses. */
-export const RENDERS: Record<ArtKey, string> = {
+export const ILLUSTRATIONS: Record<ArtKey, string> = {
   skillet,
   knife,
   pourOver,
@@ -40,3 +41,17 @@ export const RENDERS: Record<ArtKey, string> = {
   stool,
   cup,
 };
+
+/**
+ * Which art the catalogue shows.
+ *
+ * "photos"  photographed set, one per piece, in data/photos.ts.
+ * "renders" the illustrated stills above, baked from the 3D stage.
+ *
+ * Change this one value to swap the whole catalogue back. PHOTO-CREDITS.md
+ * lists where the photographed set came from and its licence.
+ */
+export const CATALOGUE_ART: "photos" | "renders" = "photos";
+
+export const RENDERS: Record<ArtKey, string> =
+  CATALOGUE_ART === "photos" ? PHOTOS : ILLUSTRATIONS;

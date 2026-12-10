@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type Product } from "../api/client";
-import { ItemArt } from "../components/ItemArt";
 import { ProductCard } from "../components/ProductCard";
 import { ProductStage } from "../components/three/ProductStage";
+import { RENDERS } from "../data/renders";
 import { PaymentMarks, ReturnIcon, ShieldIcon, TruckIcon } from "../components/icons";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -35,6 +35,7 @@ export function ProductDetail() {
   const [delivery, setDelivery] = useState<string | null>(null);
   const [deliveryError, setDeliveryError] = useState<string | null>(null);
   const [showSticky, setShowSticky] = useState(false);
+  const [view, setView] = useState<"photo" | "3d">("photo");
   const buyRef = useRef<HTMLDivElement | null>(null);
 
   useDocTitle(product ? itemText(product.slug, locale, product).name : null);
@@ -148,16 +149,35 @@ export function ProductDetail() {
       <div className="product-grid">
         <div className="product-media">
           <div className="stage">
-            {product.art ? (
+            {product.art && view === "3d" ? (
               <ProductStage art={product.art} colour={colour?.hex ?? "#26262a"} spin={0} interactive />
+            ) : product.art ? (
+              <img className="stage-photo" src={RENDERS[product.art]} alt={text.name} />
             ) : (
               <img src={product.imageUrl} alt={text.name} />
             )}
             {was ? <span className="stage-flag mono">-{Math.round(((was - product.price) / was) * 100)}%</span> : null}
           </div>
-          <div className="view-switch">
-            <span className="stage-hint">{t("Drag to turn it")}</span>
-          </div>
+          {product.art ? (
+            <div className="view-switch">
+              <button
+                type="button"
+                className={view === "photo" ? "view-btn is-on" : "view-btn"}
+                aria-pressed={view === "photo"}
+                onClick={() => setView("photo")}
+              >
+                {t("Photo")}
+              </button>
+              <button
+                type="button"
+                className={view === "3d" ? "view-btn is-on" : "view-btn"}
+                aria-pressed={view === "3d"}
+                onClick={() => setView("3d")}
+              >
+                {t("Turn it in 3D")}
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="product-info">
@@ -433,10 +453,10 @@ export function ProductDetail() {
                   {product.art ? (
                     <>
                       <span className="review-photo" aria-hidden="true">
-                        <ItemArt art={product.art} />
+                        <img src={RENDERS[product.art]} alt="" loading="lazy" />
                       </span>
                       <span className="review-photo" aria-hidden="true">
-                        <ItemArt art={product.art} />
+                        <img src={RENDERS[product.art]} alt="" loading="lazy" />
                       </span>
                     </>
                   ) : null}
