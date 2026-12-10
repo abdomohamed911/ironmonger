@@ -1724,3 +1724,9 @@ main {
 .band {
   padding-block: clamp(24px, 3vw, 44px);
 }
+
+/* Full-width bands hold their copy off the side edges too, not just the top
+   and bottom, so nothing reads as flush against the band. */
+.band {
+  padding-inline: clamp(20px, 3vw, 44px);
+}
