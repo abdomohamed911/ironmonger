@@ -320,8 +320,8 @@ export const CATALOGUE: CatalogueItem[] = [
     category: "Bags",
     art: "duffel",
     stock: 2,
-    tags: ["45 l", "waxed canvas", "detachable strap"],
-    material: "Waxed canvas, leather base",
+    tags: ["45 l", "waxed canvas", "shoulder strap"],
+    material: "Waxed canvas, webbing trim",
     colours: [OLIVE, TAN],
     sizes: [{ name: "35 l", priceDelta: -25 }, { name: "45 l", priceDelta: 0 }],
     reviews: [
