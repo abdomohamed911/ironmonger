@@ -1616,3 +1616,47 @@ main {
 .hero-carousel {
   aspect-ratio: auto;
 }
+
+/* The two-up tiles fixed their art row at 264px with overflow hidden and, on
+   small screens, 120px of bottom padding inside it, so the art was clipped by
+   162 to 228px between 768 and 900. Rows now grow with the art. */
+.two-up-tile {
+  grid-template-rows: auto auto;
+  overflow: visible;
+  aspect-ratio: auto;
+}
+@media (max-width: 900px) {
+  .two-up-tile {
+    aspect-ratio: auto;
+    grid-template-rows: auto auto;
+  }
+  .two-up-art {
+    padding: 20px 18px 24px;
+    min-height: 180px;
+  }
+}
+
+/* The studio render carries its own empty margin, so the piece read as a small
+   object in a wide black band. Scale the render up inside its frame. */
+.hs-art canvas {
+  transform: scale(1.28);
+  transform-origin: center;
+}
+
+/* Below 900 the band stacks, and the art row was only 240px, so the piece sat
+   small in a wide band. Give the render more of the frame. */
+@media (max-width: 900px) {
+  .hs-art {
+    min-height: 300px;
+  }
+  .hs-art canvas {
+    transform: scale(1.45);
+    transform-origin: center;
+  }
+}
+
+/* The rail's columns were 1fr, so at desktop widths every card squeezed into
+   the visible width instead of the rail scrolling: five crushed cards at 900. */
+.rail-track {
+  grid-auto-columns: clamp(220px, 26vw, 300px);
+}
