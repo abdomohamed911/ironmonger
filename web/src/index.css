@@ -5149,3 +5149,47 @@ main > .category-strip {
   letter-spacing: 0.06em;
   color: inherit;
 }
+
+/* Cart quantity: a real stepper, thumb sized at phone widths, still typeable. */
+.qty-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.qty-stepper input {
+  width: 56px;
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+  border: 0;
+  border-inline: 1px solid var(--line-strong);
+  background: transparent;
+  font: inherit;
+  -moz-appearance: textfield;
+}
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.qty-step {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+.qty-step:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+.qty-step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

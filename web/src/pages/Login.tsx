@@ -16,7 +16,9 @@ export function Login() {
   const [busy, setBusy] = useState(false);
   useDocTitle(mode === "login" ? "Sign in" : "Create an account");
 
-  const target = (location.state as { from?: string } | null)?.from ?? "/";
+  const params = new URLSearchParams(location.search);
+  const next = params.get("next");
+  const target = (next && next.startsWith("/") ? next : null) ?? (location.state as { from?: string } | null)?.from ?? "/";
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
