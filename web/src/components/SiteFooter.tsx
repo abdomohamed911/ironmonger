@@ -46,20 +46,10 @@ export function SiteFooter() {
     { title: t("Shop"), links: shop },
     { title: t("Help"), links: help },
     { title: t("About"), links: about },
+    { title: t("Account"), links: account },
   ];
 
-  const accordions = [
-    { title: t("Help"), links: help },
-    { title: t("My Account"), links: account },
-    { title: t("Pages"), links: shop },
-    { title: t("About"), links: about },
-  ];
 
-  const cards = [
-    { title: t("Notes from the workshop"), to: "/#newsletter-title" },
-    { title: t("Free repairs for life"), to: "/#story-title" },
-    { title: t("Email sign-up"), to: "/#newsletter" },
-  ];
 
   function renderLink(link: { label: string; to: string }, className = "foot-link") {
     return (
@@ -141,37 +131,12 @@ export function SiteFooter() {
           <h2 className="foot-head" id="foot-about-title">
             {t("About Ironmonger")}
           </h2>
-          <p>
-            {t(
-              "Kitchen, desk and outdoors, made in small batches from cast iron, oak, canvas and wool.",
-            )}
-          </p>
-          <p>
-            {t(
-              "Each piece is finished by hand and built to be mended rather than replaced. Send it back and we repair it for as long as you own it.",
-            )}
-          </p>
+          <p>{t("Kitchen, desk and outdoors, made in small batches and built to be mended.")}</p>
         </section>
 
         <p className="foot-top">
           <a href="#top">{t("Back to top")}</a>
         </p>
-
-        <div className="foot-accordions">
-          {accordions.map((panel) => (
-            <details className="foot-acc" key={panel.title}>
-              <summary>
-                <span>{panel.title}</span>
-                <span className="foot-acc-mark" aria-hidden="true" />
-              </summary>
-              <div className="foot-acc-body">{panel.links.map((link) => renderLink(link))}</div>
-            </details>
-          ))}
-        </div>
-
-        <div className="foot-cards">
-          {cards.map((card) => renderLink({ ...card, label: card.title }, "foot-card"))}
-        </div>
 
         <div className="foot-meta">
           <PaymentMarks />
