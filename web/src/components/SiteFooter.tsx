@@ -94,6 +94,11 @@ export function SiteFooter() {
                 {joined ? t("Joined") : t("Join")}
               </button>
             </form>
+            {joined ? (
+              <p className="foot-join-note" role="status">
+                {t("Thanks. One letter a month, nothing else.")}
+              </p>
+            ) : null}
             <div className="foot-selects">
               <label className="sr-only" htmlFor="foot-locale">
                 {t("Language")}

@@ -5142,3 +5142,10 @@ main > .category-strip {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
+
+.foot-join-note {
+  margin: 8px 0 0;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: inherit;
+}
