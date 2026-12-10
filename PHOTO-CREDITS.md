@@ -20,11 +20,11 @@ and the page the licence was checked on.
 | Walnut Cutting Board | `web/src/assets/photos/crop/board.jpg` | kaboompics | https://www.pexels.com/photo/4397795/ |
 | Enamel Mug | `web/src/assets/photos/crop/mug.jpg` | Mr. Mockup | https://www.pexels.com/photo/12024967/ |
 | Linen Tea Towels, pair | `web/src/assets/photos/crop/towel.jpg` | Tima Miroshnichenko | https://www.pexels.com/photo/4805238/ |
-| Oak Monitor Riser | `web/src/assets/photos/crop/riser.jpg` | minhphuc .workspace | https://www.pexels.com/photo/28228019/ |
+| Oak Monitor Riser | `web/src/assets/photos/crop/riser.jpg` | Karina Finger | https://www.pexels.com/photo/34502055/ |
 | Brass Desk Lamp | `web/src/assets/photos/crop/lamp.jpg` | Tatyana Doloman | https://www.pexels.com/photo/30752778/ |
 | Grid Notebook, A5 | `web/src/assets/photos/crop/notebook.jpg` | PNW Production | https://www.pexels.com/photo/8250886/ |
 | Felt Desk Mat | `web/src/assets/photos/crop/mat.jpg` | minhphuc .workspace | https://www.pexels.com/photo/28228014/ |
-| Mechanical Pencil, 0.5 mm | `web/src/assets/photos/crop/pencil.jpg` | Soc Nang Dong | https://www.pexels.com/photo/34511907/ |
+| Mechanical Pencil, 0.5 mm | `web/src/assets/photos/crop/pencil.jpg` | Tara Winstead | https://www.pexels.com/photo/8386693/ |
 | Waxed Canvas Tote | `web/src/assets/photos/crop/tote.jpg` | Michael Burrows | https://www.pexels.com/photo/7129196/ |
 | Leather Card Wallet | `web/src/assets/photos/crop/wallet.jpg` | Gül Işık | https://www.pexels.com/photo/27467367/ |
 | Weekender Duffel | `web/src/assets/photos/crop/duffel.jpg` | Erik Mclean | https://www.pexels.com/photo/5120082/ |
