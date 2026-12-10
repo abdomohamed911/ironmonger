@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ironmonger-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: api
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_USER
+        value: ironmonger_app
+      - key: MONGO_HOST
+        value: ironmonger.kb5fc9j.mongodb.net
+      - key: MONGO_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://abdomohamed911.github.io
+      - key: CACHE_TTL_SECONDS
+        value: "60"
