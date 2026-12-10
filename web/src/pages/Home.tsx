@@ -7,7 +7,6 @@ import { HeroCarousel } from "../components/HeroCarousel";
 import { ProductCard } from "../components/ProductCard";
 import { ProductCarousel } from "../components/ProductCarousel";
 import { TwoUpBanner } from "../components/TwoUpBanner";
-import { ProductStage } from "../components/three/ProductStage";
 import { PHOTOS } from "../data/photos";
 import { ReturnIcon, ShieldIcon, TruckIcon } from "../components/icons";
 import { useRevealAll } from "../hooks/useReveal";

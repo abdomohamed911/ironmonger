@@ -10,10 +10,12 @@ import { Cart } from "./pages/Cart";
 import { Checkout } from "./pages/Checkout";
 import { CategoryPage } from "./pages/CategoryPage";
 import { Home } from "./pages/Home";
-import { Login } from "./pages/Login";
+import { ForgotPassword, SignIn, SignUp } from "./pages/Auth";
 import { Orders } from "./pages/Orders";
 import { ProductDetail } from "./pages/ProductDetail";
 import { Wishlist } from "./pages/Wishlist";
+
+const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -64,6 +66,19 @@ export default function App() {
     };
   }, [location.search, location.key]);
 
+  // The account forms are their own white page: no header, no footer, no
+  // floating controls, just the form and the wordmark above it.
+  if (AUTH_ROUTES.includes(location.pathname)) {
+    return (
+      <Routes>
+        <Route path="/login" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="*" element={<SignIn />} />
+      </Routes>
+    );
+  }
+
   return (
     <div className="app">
       <a className="skip-link" href="#main">
@@ -77,7 +92,6 @@ export default function App() {
           <Route path="/product/:slug" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/login" element={<Login />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route
             path="/orders"

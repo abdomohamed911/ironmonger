@@ -69,7 +69,6 @@ export interface CatalogueItem {
 const INK: ColourOption = { name: "Ink", hex: "#26262a" };
 const CREAM: ColourOption = { name: "Cream", hex: "#e7dfcd" };
 const WALNUT: ColourOption = { name: "Walnut", hex: "#6b4a33" };
-const OAK: ColourOption = { name: "Oak", hex: "#b08a5a" };
 const BRASS: ColourOption = { name: "Brass", hex: "#b08d57" };
 const RUST: ColourOption = { name: "Rust", hex: "#9b4a2b" };
 const OLIVE: ColourOption = { name: "Olive", hex: "#5c6144" };

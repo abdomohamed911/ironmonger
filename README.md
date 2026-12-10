@@ -126,7 +126,7 @@ All routes are under `/api`. Authenticated routes take `Authorization: Bearer <t
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
 | GET | `/health` | – | Liveness plus database and cache status |
-| POST | `/auth/register` | – | Create an account, returns a JWT |
+| POST | `/auth/register` | – | Create an account from `{ email, password, name, marketingOptIn? }`, returns a JWT |
 | POST | `/auth/login` | – | Exchange credentials for a JWT |
 | GET | `/auth/me` | user | Current account |
 | GET | `/products` | – | List/search: `q`, `category`, `brand`, `minPrice`, `maxPrice`, `sort` (`newest`, `price_asc`, `price_desc`, `rating`, `name`), `page`, `limit` |
@@ -150,6 +150,31 @@ All routes are under `/api`. Authenticated routes take `Authorization: Bearer <t
 | PATCH | `/orders/:id/status` | admin | Move an order through `pending → paid → shipped → cancelled` |
 
 `X-Cache: hit|miss` on catalogue responses shows whether the read was served from Redis.
+
+## Accounts
+
+Two pages, `/login` and `/signup`, and a third at `/forgot-password`. They are the whole page:
+a white ground, a centred column, the wordmark, one bold line naming the form, a sentence of
+description, stacked full width fields with square corners and placeholder labels, a show/hide
+control on the password, and one full width black button. No header, no footer, no floating
+controls. The line under the button switches between the two forms and carries any `next` path
+with it, so a shopper who signs in from checkout lands back on checkout.
+
+The forms call `POST /auth/register` and `POST /auth/login` and keep the returned JWT in
+`localStorage`; `GET /auth/me` restores the session on load. Everything else follows from the
+account: the cart, the saved items and the orders are keyed to it (see "How it fits together").
+
+Sign up sends one extra field, `marketingOptIn`, the state of the checkbox, and the API stores it
+on the user record as `marketingOptIn`. Nothing sends mail yet; the flag is the record of the
+choice.
+
+`/forgot-password` does not reset anything. There is no mail sender in this project, so the page
+says so and points at the shop. `POST /auth/register` and `POST /auth/login` are the only account
+routes.
+
+Where the front end looks for the API: `/api` on the same origin, which is what the Express app
+serves. A separately hosted API is set at build time with `VITE_API_BASE`, for example
+`VITE_API_BASE=https://ironmonger-api.onrender.com/api npm run build:demo`, and no code changes.
 
 ## Three decisions worth calling out
 
