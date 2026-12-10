@@ -8,9 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "build:demo": "VITE_DEMO=1 vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs",
+    "build:demo": "VITE_STATIC=1 VITE_DEMO=1 vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs",
     "test": "vitest run",
-    "build:live": "vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs"
+    "build:live": "VITE_STATIC=1 vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
