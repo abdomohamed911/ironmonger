@@ -39,13 +39,33 @@ export function Cart() {
                 <label className="label" htmlFor={`qty-${key}`}>
                   {t("Quantity")}
                 </label>
-                <input
-                  id={`qty-${key}`}
-                  type="number"
-                  min={0}
-                  value={line.quantity}
-                  onChange={(event) => setQuantity(key, Number(event.target.value) || 0)}
-                />
+                <div className="qty-stepper">
+                  <button
+                    type="button"
+                    className="qty-step"
+                    aria-label={t("Decrease quantity of {name}", { name })}
+                    disabled={line.quantity <= 1}
+                    onClick={() => setQuantity(key, Math.max(1, line.quantity - 1))}
+                  >
+                    −
+                  </button>
+                  <input
+                    id={`qty-${key}`}
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    value={line.quantity}
+                    onChange={(event) => setQuantity(key, Math.max(1, Number(event.target.value) || 1))}
+                  />
+                  <button
+                    type="button"
+                    className="qty-step"
+                    aria-label={t("Increase quantity of {name}", { name })}
+                    onClick={() => setQuantity(key, line.quantity + 1)}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
               <p className="cart-line-total">{money(line.unitPrice * line.quantity)}</p>
               <button type="button" className="btn btn-quiet" onClick={() => remove(key)}>

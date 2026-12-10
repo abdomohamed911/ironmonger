@@ -144,7 +144,7 @@ export function Checkout() {
     // The address and payment steps are open to anyone; the account is only
     // needed to place the order, so a visitor signs in with the cart in hand.
     if (!user) {
-      navigate("/login", { state: { from: "/checkout" } });
+      navigate("/login?next=/checkout");
       return;
     }
     setPlacing(true);
