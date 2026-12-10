@@ -173,8 +173,8 @@ export function CategoryPage() {
 
           {!error && shown.length > 0 ? (
             <div className="category-grid">
-              {shown.map((product) => (
-                <ProductCard key={product._id} product={product} />
+              {shown.map((product, index) => (
+                <ProductCard key={product._id} product={product} priority={index < 4} />
               ))}
             </div>
           ) : null}

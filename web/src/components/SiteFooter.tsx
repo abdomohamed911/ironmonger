@@ -75,64 +75,67 @@ export function SiteFooter() {
             </nav>
           ))}
 
-          <div className="foot-col foot-col-more">
-            <h2 className="foot-head">{t("More")}</h2>
-            <p className="foot-note">{t("One letter a month from the bench.")}</p>
-            <form className="foot-join" onSubmit={join}>
-              <label className="sr-only" htmlFor="foot-email">
-                {t("Email")}
-              </label>
-              <input
-                id="foot-email"
-                type="email"
-                required
-                placeholder={t("Email address")}
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-              <button type="submit" className="btn btn-primary">
-                {joined ? t("Joined") : t("Join")}
-              </button>
-            </form>
-            {joined ? (
-              <p className="foot-join-note" role="status">
-                {t("Thanks. One letter a month, nothing else.")}
-              </p>
-            ) : null}
-            <div className="foot-selects">
-              <label className="sr-only" htmlFor="foot-locale">
-                {t("Language")}
-              </label>
-              <select
-                id="foot-locale"
-                value={locale}
-                onChange={(event) => setLocale(event.target.value === "ar" ? "ar" : "en")}
-              >
-                {LOCALES.map((entry) => (
-                  <option key={entry.code} value={entry.code}>
-                    {entry.label[entry.code]}
-                  </option>
-                ))}
-              </select>
-              <label className="sr-only" htmlFor="foot-currency">
-                {t("Currency")}
-              </label>
-              <select
-                id="foot-currency"
-                value={currency}
-                onChange={(event) => setCurrency(event.target.value as typeof currency)}
-              >
-                {CURRENCIES.map((entry) => (
-                  <option key={entry.code} value={entry.code}>
-                    {entry.label[locale]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
         </div>
 
-        <section className="foot-about" aria-labelledby="foot-about-title">
+        <div className="foot-bottom">
+          <section className="foot-news" aria-labelledby="foot-news-title">
+            <h2 className="foot-head" id="foot-news-title">{t("More")}</h2>
+          <p className="foot-note">{t("One letter a month from the bench.")}</p>
+          <form className="foot-join" onSubmit={join}>
+            <label className="sr-only" htmlFor="foot-email">
+              {t("Email")}
+            </label>
+            <input
+              id="foot-email"
+              type="email"
+              required
+              placeholder={t("Email address")}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+            <button type="submit" className="btn btn-primary">
+              {joined ? t("Joined") : t("Join")}
+            </button>
+          </form>
+          {joined ? (
+            <p className="foot-join-note" role="status">
+              {t("Thanks. One letter a month, nothing else.")}
+            </p>
+          ) : null}
+          <div className="foot-selects">
+            <label className="sr-only" htmlFor="foot-locale">
+              {t("Language")}
+            </label>
+            <select
+              id="foot-locale"
+              value={locale}
+              onChange={(event) => setLocale(event.target.value === "ar" ? "ar" : "en")}
+            >
+              {LOCALES.map((entry) => (
+                <option key={entry.code} value={entry.code}>
+                  {entry.label[entry.code]}
+                </option>
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="foot-currency">
+              {t("Currency")}
+            </label>
+            <select
+              id="foot-currency"
+              value={currency}
+              onChange={(event) => setCurrency(event.target.value as typeof currency)}
+            >
+              {CURRENCIES.map((entry) => (
+                <option key={entry.code} value={entry.code}>
+                  {entry.label[locale]}
+                </option>
+              ))}
+            </select>
+          </div>
+        
+          </section>
+
+          <section className="foot-about" aria-labelledby="foot-about-title">
           <h2 className="foot-head" id="foot-about-title">
             {t("About Ironmonger")}
           </h2>
@@ -147,7 +150,8 @@ export function SiteFooter() {
           <PaymentMarks />
         </div>
 
-        <p className="foot-copy">{t("© 2026 Ironmonger. Prices in {currency}.", { currency })}</p>
+          <p className="foot-copy">{t("© 2026 Ironmonger. Prices in {currency}.", { currency })}</p>
+        </div>
       </div>
     </footer>
   );
