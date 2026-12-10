@@ -1660,3 +1660,17 @@ main {
 .rail-track {
   grid-auto-columns: clamp(220px, 26vw, 300px);
 }
+
+/* The offer badge was absolutely placed against a copy block whose padding now
+   grows with the viewport, so it landed on the kicker. It sits in flow. */
+.hs-copy .hero-offer-badge {
+  position: static;
+  margin: 0 0 4px;
+  justify-self: start;
+  align-self: start;
+}
+
+/* Keep the badge first in the copy column now that it sits in flow. */
+.hs-copy .hero-offer-badge {
+  order: -1;
+}
