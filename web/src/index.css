@@ -4727,9 +4727,9 @@ html[dir="rtl"] .step-dot {
 }
 
 .foot-head {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4739,14 +4739,14 @@ html[dir="rtl"] .step-dot {
 .foot-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .foot-link {
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
   text-decoration: none;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .foot-link:hover {
@@ -4993,7 +4993,8 @@ html[dir="rtl"] .step-dot {
   }
 
   .foot-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
   }
 
   .foot-legal {
@@ -5192,4 +5193,75 @@ main > .category-strip {
 .qty-step:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* Floating back to top. Transparent, so it reads as an arrow and a word over
+   whatever is behind it; a soft halo keeps it legible over the dark bands. */
+.back-top {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 55;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  /* Transparent, no pill. The ink sits on a paper-coloured outline, so the
+     arrow and the word hold up over dark bands as well as pale sections. */
+  text-shadow:
+    0 1px 0 var(--paper), 0 -1px 0 var(--paper),
+    1px 0 0 var(--paper), -1px 0 0 var(--paper),
+    0 0 10px rgba(255, 253, 249, 0.95);
+}
+
+.back-top.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-top-arrow {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.back-top-word {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.back-top:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Lift it clear of the sticky buy bar on a product page. */
+body:has(.sticky-buy.is-on) .back-top {
+  bottom: 84px;
+}
+
+@media (min-width: 901px) {
+  .back-top {
+    right: 28px;
+    bottom: 28px;
+  }
+  body:has(.sticky-buy.is-on) .back-top {
+    bottom: 96px;
+  }
 }

@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
+import { BackToTop } from "./components/BackToTop";
 import { useAuth } from "./context/AuthContext";
 import { useRevealAll } from "./hooks/useReveal";
 import { useI18n } from "./i18n";
@@ -90,6 +91,7 @@ export default function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   );
 }
