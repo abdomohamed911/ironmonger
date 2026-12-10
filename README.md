@@ -313,7 +313,22 @@ cd web && npm run build:demo
 
 `npm run seed` writes the 18 designed pieces, the same ones the static demo draws, with their
 colours, sizes and art keys. That is what the deployed storefront lists, so every card shows the
-same baked render as the demo and every product page offers the same colour and size pickers.
+same catalogue art as the demo and every product page offers the same colour and size pickers.
+
+## Catalogue art: photographs or drawings
+
+Every card, the product page and the buyer photos read their image from one map,
+`web/src/data/renders.ts`, which picks a set with a single value:
+
+```ts
+export const CATALOGUE_ART: "photos" | "renders" = "photos";
+```
+
+`"photos"` is the photographed set in `web/src/assets/photos/crop/`, one 4:5 still per piece,
+sourced from Pexels under the Pexels licence (free for commercial use, no payment, no attribution
+required). `"renders"` is the drawn set baked from the 3D stage. Both sets stay in the repository,
+so swapping back is that one line. `PHOTO-CREDITS.md` lists the photographer and the page each
+licence was checked on, per piece.
 
 `npm run seed:fixture` writes a separate 500-row generated catalogue for load and filter testing.
 It is a dev fixture: it is only ever written by that command, and no route, script or request a
