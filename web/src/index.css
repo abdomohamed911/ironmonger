@@ -5202,11 +5202,12 @@ main > .category-strip {
   cursor: not-allowed;
 }
 
-/* Floating back to top. Transparent, so it reads as an arrow and a word over
-   whatever is behind it; a soft halo keeps it legible over the dark bands. */
+/* Floating back to top. A black rectangle pinned to the right edge, flush
+   against it with no rounding, so it reads as a tab on the page edge rather
+   than a floating card. The white arrow and word carry the contrast. */
 .back-top {
   position: fixed;
-  right: 6px;
+  right: 0;
   top: 50%;
   z-index: 55;
   display: inline-flex;
@@ -5216,18 +5217,16 @@ main > .category-strip {
   gap: 2px;
   min-width: 44px;
   min-height: 44px;
-  padding: 6px 8px;
-  color: var(--ink);
+  padding: 7px 6px;
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-50%) translateX(6px);
+  transform: translateY(-50%) translateX(8px);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
-  /* A quiet paper panel rather than a pill: the ink keeps the same contrast
-     over pale sections and over the dark bands, with no glow. */
-  background: rgba(253, 250, 244, 0.94);
-  border: 1px solid rgba(33, 30, 26, 0.16);
-  border-radius: 6px;
+  background: #000;
+  border: 0;
+  border-radius: 0;
 }
 
 .back-top.is-on {
@@ -5245,18 +5244,12 @@ main > .category-strip {
   font-family: var(--sans);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
 }
 
 .back-top:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-
-@media (min-width: 901px) {
-  .back-top {
-    right: 14px;
-  }
+  outline: 2px solid #fff;
+  outline-offset: -4px;
 }
