@@ -870,11 +870,11 @@ select:hover {
   }
 }
 
-/* Scroll reveal: elements rise into place once, then stay put. */
+/* Scroll reveal. The fade is off: a section left at opacity 0 after a jump or a
+   restored scroll reads as a blank page, and no animation is worth that. */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 700ms ease, transform 700ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.is-visible {

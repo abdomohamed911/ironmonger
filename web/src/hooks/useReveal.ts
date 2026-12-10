@@ -72,7 +72,7 @@ export function useRevealAll(): void {
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
     );
     const scan = () => {
       document.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => observer.observe(element));
