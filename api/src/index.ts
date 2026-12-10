@@ -2,11 +2,21 @@ import { createApp } from "./app";
 import { createCache } from "./cache";
 import { loadConfig } from "./config";
 import { connectToDatabase, disconnectFromDatabase } from "./db";
+import { Product } from "./models/Product";
+import { seedDesignedCatalogue } from "./scripts/seedDesigned";
 
 async function main(): Promise<void> {
   const config = loadConfig();
   const cache = createCache(config.redisUrl);
   await connectToDatabase(config.mongoUri);
+
+  // An empty database gets the designed catalogue on first boot, so a fresh
+  // free host has something to answer with without a shell.
+  const existing = await Product.estimatedDocumentCount();
+  if (existing === 0) {
+    const seeded = await seedDesignedCatalogue();
+    console.log(`[api] seeded ${seeded} products on first boot`);
+  }
 
   const app = createApp({
     cache,
