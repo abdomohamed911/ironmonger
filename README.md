@@ -74,6 +74,10 @@ Notes that matter:
 
 - `MONGO_URI` is the only hard requirement. With no `REDIS_URL` the API falls back to an
   in-process cache that implements the same interface, so the app runs with just MongoDB.
+- Where a host stores the credential one field at a time, `MONGO_USER`, `MONGO_PASSWORD` and
+  `MONGO_HOST` compose the string instead, and `MONGO_DB` names the database (default
+  `ironmonger`). The database name is part of the string on purpose: without it the driver
+  connects to `test`, which the application user has no rights on.
 - `npm run seed` writes the 18 designed pieces, upserted by slug, so a repeat run changes
   nothing. `npm run seed -- --reset` clears the collection first.
 - `npm run seed:fixture` writes a separate 500-row generated catalogue for load and filter
