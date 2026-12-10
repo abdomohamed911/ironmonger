@@ -1784,13 +1784,22 @@ main {
    at every width. As an overlay it clipped the top of the carousel's buttons. */
 .shop-header.is-menu-open .mega {
   position: static;
-  max-height: min(27vh, calc(100vh - 132px));
+  max-height: none;
   min-height: 0;
-  overflow: auto;
+  overflow: visible;
   box-shadow: none;
   border-bottom: 1px solid var(--line);
   padding-top: var(--space-3);
   padding-bottom: var(--space-3);
+}
+
+/* Only on a wide screen is the panel capped, so the band under it keeps its
+   buttons above the fold. Below 900 it shows every shelf and the page scrolls. */
+@media (min-width: 901px) {
+  .shop-header.is-menu-open .mega {
+    max-height: min(27vh, calc(100vh - 132px));
+    overflow: auto;
+  }
 }
 
 /* A compact panel on a wide screen: four shelf rows without their blurbs, so
@@ -1822,4 +1831,57 @@ main {
 /* The header sits above the hero and the bands, so the open panel is never painted under them. */
 .shop-header {
   z-index: 120;
+}
+
+/* ============================================================
+   Readable text: the newsletter block kept the cream type it had
+   on a dark ground after the ground went white, so the heading and
+   the line under it sat at 1.14:1 and 1.5:1. It is now ink on the
+   light surface like every other section. Measured with the WCAG
+   relative-luminance formula: heading 19.03:1, body 13.58:1.
+   ============================================================ */
+.newsletter {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.newsletter h2 {
+  color: var(--ink);
+}
+
+.newsletter p,
+.newsletter .label {
+  color: var(--ink-soft);
+}
+
+.newsletter-row input::placeholder {
+  color: #6b6255;
+}
+
+/* Struck-through "was" prices sit on the dark offers band: 3.39:1 at the
+   muted grey, 4.94:1 at this one. */
+.deal-band .price-was,
+.deal-item .price-was,
+.on-dark .price-was {
+  color: #8a8a8a;
+}
+
+/* Shelf blurbs under the category strip: 4.3:1 at the muted grey,
+   5.47:1 at this one. */
+.shelf-blurb,
+.shelf-card .shelf-blurb {
+  color: #5f5f5f;
+}
+
+/* Jump links land under the sticky header, which was cutting the top off
+   headings such as "In this shelf" on a category page. */
+html {
+  scroll-padding-top: 132px;
+}
+
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 108px;
+  }
 }
