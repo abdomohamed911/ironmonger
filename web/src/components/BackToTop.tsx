@@ -10,7 +10,13 @@ export function BackToTop() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const read = () => setShown(window.scrollY > window.innerHeight);
+    // Past the first screen, and not once the footer is in view: at the bottom
+    // of the page the way back is already under the thumb.
+    const read = () => {
+      const footer = document.querySelector(".site-footer");
+      const footerNear = footer ? footer.getBoundingClientRect().top < window.innerHeight - 120 : false;
+      setShown(window.scrollY > window.innerHeight && !footerNear);
+    };
     read();
     window.addEventListener("scroll", read, { passive: true });
     window.addEventListener("resize", read);
