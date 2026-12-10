@@ -6,13 +6,8 @@ import { useCart } from "../context/CartContext";
 import { variantLabel } from "../lib/cart";
 import { itemName, useDocTitle, useI18n } from "../i18n";
 
-/** Fictional values: no payment is taken and nothing ships. The card never leaves this browser. */
-const demoAddress: ShippingAddress = {
-  line1: "1 Example Street",
-  city: "Testville",
-  country: "Demoland",
-  postalCode: "00000",
-};
+/** No payment is taken and nothing ships. The card never leaves this browser. */
+const emptyAddress: ShippingAddress = { line1: "", city: "", country: "", postalCode: "" };
 
 interface CardDetails {
   name: string;
@@ -50,7 +45,7 @@ export function Checkout() {
   const navigate = useNavigate();
   const { t, locale, money } = useI18n();
   const [step, setStep] = useState<Step>("address");
-  const [address, setAddress] = useState<ShippingAddress>(demoAddress);
+  const [address, setAddress] = useState<ShippingAddress>(emptyAddress);
   const [card, setCard] = useState<CardDetails>(testCard);
   const [error, setError] = useState<string | null>(null);
   const [placing, setPlacing] = useState(false);
