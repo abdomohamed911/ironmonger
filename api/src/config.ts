@@ -12,6 +12,9 @@ export interface AppConfig {
 }
 
 
+/** The database the API keeps its collections in. */
+export const DEFAULT_DATABASE = "ironmonger";
+
 /**
  * Mongo connection string. A full MONGO_URI wins; otherwise the pieces are
  * composed from MONGO_USER, MONGO_PASSWORD and MONGO_HOST, so a host that
@@ -25,7 +28,12 @@ function resolveMongoUri(env: NodeJS.ProcessEnv): string {
   const host = env.MONGO_HOST?.trim();
   if (user && password && host) {
     const auth = `${encodeURIComponent(user)}:${encodeURIComponent(password)}`;
-    const suffix = host.includes("mongodb.net") && !host.includes("?") ? "/?retryWrites=true&w=majority" : "";
+    // The database name has to be in the string: without it the driver connects
+    // to "test", which the application user has no rights on.
+    const database = env.MONGO_DB?.trim() || DEFAULT_DATABASE;
+    const suffix = host.includes("mongodb.net") && !host.includes("?")
+      ? `/${database}?retryWrites=true&w=majority`
+      : "";
     return `mongodb+srv://${auth}@${host}${suffix}`;
   }
   return "mongodb://localhost:27017/storefront";

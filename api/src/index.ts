@@ -1,6 +1,6 @@
 import { createApp } from "./app";
 import { createCache } from "./cache";
-import { loadConfig } from "./config";
+import { DEFAULT_DATABASE, loadConfig } from "./config";
 import { connectToDatabase, disconnectFromDatabase } from "./db";
 import { Product } from "./models/Product";
 import { seedDesignedCatalogue } from "./scripts/seedDesigned";
@@ -8,7 +8,7 @@ import { seedDesignedCatalogue } from "./scripts/seedDesigned";
 async function main(): Promise<void> {
   const config = loadConfig();
   const cache = createCache(config.redisUrl);
-  await connectToDatabase(config.mongoUri);
+  await connectToDatabase(config.mongoUri, DEFAULT_DATABASE);
 
   // An empty database gets the designed catalogue on first boot, so a fresh
   // free host has something to answer with without a shell.
