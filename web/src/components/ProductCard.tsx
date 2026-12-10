@@ -6,7 +6,7 @@ import { itemText, useI18n } from "../i18n";
 import { HeartIcon, PlusIcon } from "./icons";
 import { RENDERS } from "../data/renders";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const { add } = useCart();
   const { has, toggle } = useWishlist();
   const { t, locale, money } = useI18n();
@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="card">
       <div className="card-media">
         <Link className="card-art" to={`/product/${product.slug}`} tabIndex={-1} aria-hidden="true">
-          {product.art ? <img src={RENDERS[product.art]} alt="" loading="lazy" /> : <img src={product.imageUrl} alt="" loading="lazy" />}
+          {product.art ? <img src={RENDERS[product.art]} alt="" loading={priority ? "eager" : "lazy"} /> : <img src={product.imageUrl} alt="" loading={priority ? "eager" : "lazy"} />}
         </Link>
         {off ? <span className="card-flag card-flag-off mono">-{off}%</span> : null}
         {product.badge ? <span className="card-flag card-flag-badge">{badgeLabel}</span> : null}

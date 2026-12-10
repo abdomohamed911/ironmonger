@@ -385,8 +385,8 @@ export function Home() {
 
           {!error && data && data.items.length > 0 ? (
             <div className="grid">
-              {data.items.map((product) => (
-                <ProductCard key={product._id} product={product} />
+              {data.items.map((product, index) => (
+                <ProductCard key={product._id} product={product} priority={index < 4} />
               ))}
             </div>
           ) : null}

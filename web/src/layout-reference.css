@@ -1885,3 +1885,52 @@ html {
     scroll-padding-top: 108px;
   }
 }
+
+/* Footer bottom block: one centred column under the four link columns. */
+.foot-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 0 8px;
+  border-top: 1px solid var(--line);
+}
+.foot-bottom .foot-news {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 0 8px;
+}
+.foot-bottom .foot-news .foot-head { margin-bottom: 8px; }
+.foot-bottom .foot-note { margin: 0 0 12px; }
+.foot-bottom .foot-join {
+  width: 100%;
+  max-width: 440px;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+.foot-bottom .foot-join input { flex: 1 1 auto; min-width: 0; }
+.foot-bottom .foot-selects { justify-content: center; gap: 16px; margin: 0; }
+.foot-bottom .foot-about { border-top: 0; padding: 32px 0 8px; max-width: 620px; }
+.foot-bottom .foot-about p { margin: 0 auto; max-width: 52ch; }
+.foot-bottom .foot-top { padding: 24px 0 8px; }
+.foot-bottom .foot-meta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.foot-bottom .foot-copy { padding: 4px 0 32px; text-align: center; }
+@media (max-width: 560px) {
+  .foot-bottom .foot-join { flex-direction: column; align-items: stretch; max-width: 100%; }
+  .foot-bottom .foot-join .btn { width: 100%; }
+}
