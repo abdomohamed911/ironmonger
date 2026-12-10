@@ -5135,21 +5135,10 @@ main > .category-strip {
   object-fit: contain;
 }
 
-/* The black bands hold the art at a useful size at phone widths. */
+/* Two columns of products still fit at 360; the old minimum dropped the
+   listing to a single column there, which doubled the page length. */
 @media (max-width: 620px) {
-  .hero-slide {
-    min-height: 0;
-    padding: var(--space-6) var(--space-5) var(--space-5);
-  }
-  .hero-slide-art {
-    aspect-ratio: 5 / 4;
-    margin-top: var(--space-5);
-  }
-  .hero-slide-art svg,
-  .hero-slide-art img,
-  .hero-slide-art canvas {
-    width: 120%;
-    height: 120%;
-    margin: -10%;
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }

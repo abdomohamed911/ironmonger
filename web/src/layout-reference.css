@@ -1569,3 +1569,50 @@ main {
     transform: scale(1.35);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The hero band sizes from its content at every width. It used a fixed 2.83:1
+   aspect ratio with overflow hidden, so a 980px viewport (a phone in desktop
+   mode) got a 346px band around roughly 400px of copy and clipped the buttons.
+--------------------------------------------------------------------------- */
+.hs-slide {
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 0;
+  overflow: visible;
+}
+.hs-copy {
+  position: relative;
+  inset: auto;
+  width: auto;
+  padding: clamp(24px, 3vw, 56px);
+  background: none;
+  align-content: center;
+}
+.hs-art {
+  position: relative;
+  inset: auto;
+  left: auto;
+  min-height: clamp(260px, 26vw, 420px);
+}
+@media (max-width: 900px) {
+  .hs-slide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .hs-art {
+    min-height: 240px;
+    height: auto;
+  }
+  .hs-copy {
+    padding: 20px 18px 26px;
+  }
+}
+
+/* The carousel container also carried the fixed aspect ratio, so it stayed
+   shorter than the band and the trust strip drew over the hero buttons. */
+.hero-carousel {
+  aspect-ratio: auto;
+}
