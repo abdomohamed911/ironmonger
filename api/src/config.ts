@@ -11,6 +11,26 @@ export interface AppConfig {
   corsOrigin: string;
 }
 
+
+/**
+ * Mongo connection string. A full MONGO_URI wins; otherwise the pieces are
+ * composed from MONGO_USER, MONGO_PASSWORD and MONGO_HOST, so a host that
+ * stores secrets one field at a time never needs the assembled string.
+ */
+function resolveMongoUri(env: NodeJS.ProcessEnv): string {
+  const direct = env.MONGO_URI?.trim();
+  if (direct) return direct;
+  const user = env.MONGO_USER?.trim();
+  const password = env.MONGO_PASSWORD;
+  const host = env.MONGO_HOST?.trim();
+  if (user && password && host) {
+    const auth = `${encodeURIComponent(user)}:${encodeURIComponent(password)}`;
+    const suffix = host.includes("mongodb.net") && !host.includes("?") ? "/?retryWrites=true&w=majority" : "";
+    return `mongodb+srv://${auth}@${host}${suffix}`;
+  }
+  return "mongodb://localhost:27017/storefront";
+}
+
 /**
  * Reads configuration from the environment and fails fast on anything the API
  * cannot run without. A missing JWT secret is a startup error, not a 500 later.
@@ -27,7 +47,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   return {
     nodeEnv: env.NODE_ENV ?? "development",
     port,
-    mongoUri: env.MONGO_URI?.trim() || "mongodb://localhost:27017/storefront",
+    mongoUri: resolveMongoUri(env),
     redisUrl: env.REDIS_URL?.trim() || undefined,
     jwtSecret,
     jwtExpiresIn: env.JWT_EXPIRES_IN?.trim() || "1h",
