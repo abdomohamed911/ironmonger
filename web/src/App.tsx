@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -38,6 +38,23 @@ function NotFound() {
 export default function App() {
   useRevealAll();
   const { t } = useI18n();
+  const location = useLocation();
+
+  // A shelf link filters the catalogue and should also land the reader on the
+  // shelf itself, not back at the top of the home page.
+  useEffect(() => {
+    if (!location.search.includes("category=")) return;
+    const scroll = () => {
+      const shelf = document.getElementById("shop");
+      if (shelf) shelf.scrollIntoView({ block: "start" });
+    };
+    const first = window.setTimeout(scroll, 200);
+    const second = window.setTimeout(scroll, 700);
+    return () => {
+      window.clearTimeout(first);
+      window.clearTimeout(second);
+    };
+  }, [location.search, location.key]);
 
   return (
     <div className="app">
