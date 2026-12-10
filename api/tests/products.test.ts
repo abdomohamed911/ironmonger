@@ -105,6 +105,34 @@ describe("GET /api/products", () => {
     expect(response.body.items.map((item: { slug: string }) => item.slug)).toEqual(["usb-hub"]);
   });
 
+  it("matches the start of a word for a term of four letters or more", async () => {
+    const whole = await request(context.app).get("/api/products?q=lamp");
+    expect(whole.body.total).toBe(3);
+
+    const partial = await request(context.app).get("/api/products?q=chea");
+    expect(partial.body.items.map((item: { slug: string }) => item.slug)).toEqual(["cheap-lamp"]);
+  });
+
+  it("matches a short term only as a whole word", async () => {
+    await Product.create([
+      product({
+        slug: "steel-pan",
+        name: "Steel Skillet",
+        description: "A ten-inch cooking surface with a helper handle, seasoned and ready.",
+        tags: ["pan", "skillet"],
+      }),
+      product({
+        slug: "canvas-pack",
+        name: "Canvas Pack",
+        description: "Waxed canvas with a leather flap and a padded back panel.",
+        tags: ["bag"],
+      }),
+    ]);
+
+    const response = await request(context.app).get("/api/products?q=pan");
+    expect(response.body.items.map((item: { slug: string }) => item.slug)).toEqual(["steel-pan"]);
+  });
+
   it("rejects an out-of-range limit", async () => {
     const response = await request(context.app).get("/api/products?limit=500");
     expect(response.status).toBe(400);
