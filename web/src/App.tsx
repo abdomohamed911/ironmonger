@@ -46,7 +46,14 @@ export default function App() {
     if (!location.search.includes("category=")) return;
     const scroll = () => {
       const shelf = document.getElementById("shop");
-      if (shelf) shelf.scrollIntoView({ block: "start" });
+      if (!shelf) return;
+      shelf.scrollIntoView({ block: "start" });
+      // A jump skips the scroll the reveal animation listens for, so anything
+      // that lands in view has to be shown now or the shelf reads as blank.
+      document.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
+        const box = element.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) element.classList.add("is-visible");
+      });
     };
     const first = window.setTimeout(scroll, 200);
     const second = window.setTimeout(scroll, 700);
