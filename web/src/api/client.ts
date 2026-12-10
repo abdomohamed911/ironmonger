@@ -69,6 +69,13 @@ import { createMockApi } from "./mock";
 
 const TOKEN_KEY = "storefront.token";
 
+/**
+ * The API lives under /api when the front end and the server share an origin.
+ * A separately hosted server sets VITE_API_BASE at build time, e.g.
+ * https://ironmonger-api.onrender.com/api, and nothing else changes.
+ */
+const API_BASE = import.meta.env.VITE_API_BASE || "/api";
+
 export function getToken(): string | null {
   return window.localStorage.getItem(TOKEN_KEY);
 }
@@ -95,7 +102,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(`/api${path}`, { ...init, headers });
+  const response = await fetch(`${API_BASE}${path}`, { ...init, headers });
   if (response.status === 204) return undefined as T;
 
   const body = await response.json().catch(() => ({}));
@@ -165,7 +172,12 @@ export interface StoreApi {
   getProduct(slug: string): Promise<{ product: Product }>;
   listCategories(): Promise<{ categories: string[] }>;
   login(email: string, password: string): Promise<{ token: string; user: AuthUser }>;
-  register(email: string, password: string, name: string): Promise<{ token: string; user: AuthUser }>;
+  register(
+    email: string,
+    password: string,
+    name: string,
+    marketingOptIn?: boolean,
+  ): Promise<{ token: string; user: AuthUser }>;
   me(): Promise<{ user: AuthUser }>;
   createOrder(items: OrderLineInput[], shippingAddress: ShippingAddress): Promise<{ order: Order }>;
   myOrders(): Promise<{ orders: Order[] }>;
@@ -189,10 +201,10 @@ const realApi: StoreApi = {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
-  register: (email: string, password: string, name: string) =>
+  register: (email: string, password: string, name: string, marketingOptIn = false) =>
     request<{ token: string; user: AuthUser }>("/auth/register", {
       method: "POST",
-      body: JSON.stringify({ email, password, name }),
+      body: JSON.stringify({ email, password, name, marketingOptIn }),
     }),
   me: () => request<{ user: AuthUser }>("/auth/me"),
   createOrder: (items: OrderLineInput[], shippingAddress: ShippingAddress) =>

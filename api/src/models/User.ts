@@ -8,6 +8,8 @@ export interface UserDocument extends Document {
   name: string;
   passwordHash: string;
   role: UserRole;
+  /** Whether the shopper asked for the monthly letter. */
+  marketingOptIn: boolean;
   createdAt: Date;
   verifyPassword(candidate: string): Promise<boolean>;
 }
@@ -19,6 +21,7 @@ const userSchema = new Schema<UserDocument>(
     // select:false keeps the hash out of every query result unless asked for.
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ["customer", "admin"], default: "customer" },
+    marketingOptIn: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

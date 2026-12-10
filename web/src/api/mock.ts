@@ -189,6 +189,7 @@ export function createMockApi(): StoreApi {
       email: string,
       password: string,
       name: string,
+      marketingOptIn = false,
     ): Promise<{ token: string; user: AuthUser }> {
       if (!email.includes("@")) {
         throw new ApiError(400, "validation_failed", "Enter a valid email address.");
@@ -196,6 +197,7 @@ export function createMockApi(): StoreApi {
       if (password.length < 8) {
         throw new ApiError(400, "validation_failed", "Passwords need at least 8 characters.");
       }
+      writeStored("storefront.demo.marketing", marketingOptIn);
       currentUser = { id: "demo-user", email, name: name || "Shopper", role: "customer" };
       writeStored(USER_KEY, currentUser);
       return { token: "demo-token", user: currentUser };

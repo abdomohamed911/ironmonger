@@ -9,6 +9,7 @@ const registerSchema = z.object({
   email: z.string().trim().email().max(160),
   password: z.string().min(8, "password must be at least 8 characters").max(72),
   name: z.string().trim().min(1).max(80),
+  marketingOptIn: z.boolean().optional(),
 });
 
 const loginSchema = z.object({
@@ -33,7 +34,12 @@ export function authRouter(options: AuthRouterOptions): Router {
       if (existing) throw new HttpError(409, "That email is already registered", "email_taken");
 
       const passwordHash = await bcrypt.hash(body.password, 10);
-      const user = await User.create({ email, name: body.name, passwordHash });
+      const user = await User.create({
+        email,
+        name: body.name,
+        passwordHash,
+        marketingOptIn: body.marketingOptIn ?? false,
+      });
       const token = signToken(
         { sub: user.id, email: user.email, role: user.role },
         options.jwtSecret,
