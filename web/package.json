@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "build:demo": "VITE_DEMO=1 vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:live": "vite build --base=./ --outDir=../docs --emptyOutDir && node scripts/stamp-build.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

@@ -338,6 +338,15 @@ larger and lives in `api/src/scripts/seed.ts`.
 cd web && npm run build:demo
 ```
 
+The deployed site is built against the live API instead, which is the same build with the API
+base pointed at the server:
+
+```bash
+cd web && VITE_API_BASE=https://ironmonger-api.onrender.com/api npm run build:live
+```
+
+`build:live` writes to `docs/` exactly like `build:demo`, so Pages serves it the same way.
+
 ## Which catalogue the shop shows
 
 `npm run seed` writes the 18 designed pieces, the same ones the static demo draws, with their
