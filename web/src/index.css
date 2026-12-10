@@ -1570,6 +1570,13 @@ body {
   touch-action: none;
 }
 
+.editorial-media .editorial-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .editorial-copy h2 {
   font-size: var(--step-3);
   margin-bottom: var(--space-3);
@@ -5210,20 +5217,17 @@ main > .category-strip {
   min-width: 44px;
   min-height: 44px;
   padding: 6px 8px;
-  border: 0;
-  background: transparent;
   color: var(--ink);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
-  /* Transparent, no pill. The ink sits on a paper-coloured outline, so the
-     arrow and the word hold up over dark bands as well as pale sections. */
-  text-shadow:
-    0 1px 0 var(--paper), 0 -1px 0 var(--paper),
-    1px 0 0 var(--paper), -1px 0 0 var(--paper),
-    0 0 10px rgba(255, 253, 249, 0.95);
+  /* A quiet paper panel rather than a pill: the ink keeps the same contrast
+     over pale sections and over the dark bands, with no glow. */
+  background: rgba(253, 250, 244, 0.94);
+  border: 1px solid rgba(33, 30, 26, 0.16);
+  border-radius: 6px;
 }
 
 .back-top.is-on {

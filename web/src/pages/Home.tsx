@@ -8,6 +8,7 @@ import { ProductCard } from "../components/ProductCard";
 import { ProductCarousel } from "../components/ProductCarousel";
 import { TwoUpBanner } from "../components/TwoUpBanner";
 import { ProductStage } from "../components/three/ProductStage";
+import { PHOTOS } from "../data/photos";
 import { ReturnIcon, ShieldIcon, TruckIcon } from "../components/icons";
 import { useRevealAll } from "../hooks/useReveal";
 import { categoryName, useDocTitle, useI18n } from "../i18n";
@@ -176,7 +177,14 @@ export function Home() {
 
       <section className="band editorial reveal" aria-labelledby="editorial-title">
         <div className="editorial-media">
-          {hero?.art ? <ProductStage art={hero.art} colour="#3a3a3f" spin={0} interactive /> : null}
+          <img
+            className="editorial-photo"
+            src={PHOTOS[hero?.art ?? "skillet"]}
+            alt={hero ? hero.name : t("Cast iron skillet")}
+            loading="lazy"
+            width={900}
+            height={1125}
+          />
         </div>
         <div className="editorial-copy">
           <p className="eyebrow">{t("In the workshop")}</p>
