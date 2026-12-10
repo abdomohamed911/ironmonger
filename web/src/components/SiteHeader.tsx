@@ -73,7 +73,9 @@ export function SiteHeader() {
   function submitSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = term.trim();
-    navigate(value ? `/?search=${encodeURIComponent(value)}#shop` : "/#shop");
+    // The App shell scrolls to the shelf for a search, so the address stays a
+    // plain query and the reader lands on the results instead of the hero.
+    navigate(value ? `/?search=${encodeURIComponent(value)}` : "/#shop");
     setMegaOpen(false);
   }
 
