@@ -43,6 +43,13 @@ export default function App() {
   const { t } = useI18n();
   const location = useLocation();
 
+  // A new page opens at its top. Shelf links and searches scroll to the
+  // catalogue themselves, so they are left to the effect below.
+  useEffect(() => {
+    if (location.search.includes("category=") || location.search.includes("search=")) return;
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.search]);
+
   // A shelf link or a search filters the catalogue and should also land the
   // reader on the shelf itself, not back at the top of the home page.
   useEffect(() => {
