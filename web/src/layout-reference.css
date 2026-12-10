@@ -1770,3 +1770,12 @@ main {
   height: 100%;
   object-fit: cover;
 }
+
+/* Photographs also fill the small product thumbs in the mega menu, the offers band and the saved list. */
+.mega-thumb img,
+.deal-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

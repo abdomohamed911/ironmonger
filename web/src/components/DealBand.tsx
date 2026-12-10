@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../api/client";
+import { RENDERS } from "../data/renders";
 import { itemText, useI18n } from "../i18n";
 import { ArrowIcon } from "./icons";
-import { ItemArt } from "./ItemArt";
 
 function msUntilMidnight(): number {
   const now = new Date();
@@ -64,7 +64,7 @@ export function DealBand({ items }: { items: Product[] }) {
           return (
             <li className="deal-item" key={item._id}>
               <Link className="deal-art" to={`/product/${item.slug}`} aria-hidden="true" tabIndex={-1}>
-                {item.art ? <ItemArt art={item.art} /> : null}
+                {item.art ? <img src={RENDERS[item.art]} alt="" loading="lazy" /> : null}
               </Link>
               <div className="deal-body">
                 <p className="deal-off mono">-{off}%</p>

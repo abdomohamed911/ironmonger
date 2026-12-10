@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ItemArt } from "../components/ItemArt";
+import { RENDERS } from "../data/renders";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { categoryName, itemName, useDocTitle, useI18n } from "../i18n";
@@ -32,7 +32,7 @@ export function Wishlist() {
         {items.map((item) => (
           <li className="wish-row" key={item._id}>
             <Link className="wish-art" to={`/product/${item.slug}`} tabIndex={-1} aria-hidden="true">
-              {item.art ? <ItemArt art={item.art} /> : <img src={item.imageUrl} alt="" loading="lazy" />}
+              {item.art ? <img src={RENDERS[item.art]} alt="" loading="lazy" /> : <img src={item.imageUrl} alt="" loading="lazy" />}
             </Link>
             <div className="wish-body">
               <p className="card-category">{categoryName(item.category, locale)}</p>
