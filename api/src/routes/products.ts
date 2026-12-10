@@ -85,13 +85,13 @@ export function productsRouter(options: ProductsRouterOptions): Router {
           .filter(Boolean)
           .slice(0, 8)
           .map((term) => {
-            const pattern = new RegExp(`\\b${escape(term)}`, "i");
-            // A three-letter term such as "pan" would otherwise land on any word
-            // that merely starts with it ("panel"), so short terms match the
-            // product's own labels and only longer ones reach the description.
-            const searched = term.length >= 4 ? fields : fields.filter((field) => field !== "description");
+            // Four letters or more match the start of a word, so "skil" finds the
+            // skillet. Shorter words match a whole word, so "pan" finds the pan
+            // without dragging in "panel".
+            const body = escape(term);
+            const pattern = term.length >= 4 ? new RegExp(`\\b${body}`, "i") : new RegExp(`\\b${body}\\b`, "i");
             return {
-              $or: searched.map((field) => ({ [field]: pattern })),
+              $or: fields.map((field) => ({ [field]: pattern })),
             } as FilterQuery<ProductDocument>;
           });
       }

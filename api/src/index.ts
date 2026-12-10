@@ -10,13 +10,10 @@ async function main(): Promise<void> {
   const cache = createCache(config.redisUrl);
   await connectToDatabase(config.mongoUri, DEFAULT_DATABASE);
 
-  // An empty database gets the designed catalogue on first boot, so a fresh
-  // free host has something to answer with without a shell.
-  const existing = await Product.estimatedDocumentCount();
-  if (existing === 0) {
-    const seeded = await seedDesignedCatalogue();
-    console.log(`[api] seeded ${seeded} products on first boot`);
-  }
+  // The designed catalogue is upserted on every boot, so a copy change or a new
+  // tag in designed.json reaches a database that is already seeded.
+  const seeded = await seedDesignedCatalogue();
+  console.log(`[api] catalogue ready: ${seeded.total} products (${seeded.inserted} inserted, ${seeded.updated} updated)`);
 
   const app = createApp({
     cache,
