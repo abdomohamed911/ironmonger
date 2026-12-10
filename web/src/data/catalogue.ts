@@ -76,6 +76,8 @@ const OLIVE: ColourOption = { name: "Olive", hex: "#5c6144" };
 const CHARCOAL: ColourOption = { name: "Charcoal", hex: "#3b3d40" };
 const NATURAL: ColourOption = { name: "Natural", hex: "#d9cfba" };
 const TAN: ColourOption = { name: "Tan", hex: "#a97c50" };
+const CRIMSON: ColourOption = { name: "Crimson", hex: "#c2202c" };
+const NAVY: ColourOption = { name: "Navy", hex: "#1f3350" };
 const WHITE: ColourOption = { name: "White", hex: "#ececeb" };
 const YELLOW: ColourOption = { name: "Yellow", hex: "#e8b62c" };
 
@@ -322,7 +324,7 @@ export const CATALOGUE: CatalogueItem[] = [
     stock: 2,
     tags: ["45 l", "waxed canvas", "shoulder strap"],
     material: "Waxed canvas, webbing trim",
-    colours: [OLIVE, TAN],
+    colours: [CRIMSON, NAVY],
     sizes: [{ name: "35 l", priceDelta: -25 }, { name: "45 l", priceDelta: 0 }],
     reviews: [
       { author: "Rami D.", rating: 5, date: "2026-11-10", title: "Cabin sized at 45 l", body: "Two nights of clothes fit with room for shoes. Strap is comfortable." },
