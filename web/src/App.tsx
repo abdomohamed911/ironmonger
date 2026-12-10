@@ -43,10 +43,10 @@ export default function App() {
   const { t } = useI18n();
   const location = useLocation();
 
-  // A shelf link filters the catalogue and should also land the reader on the
-  // shelf itself, not back at the top of the home page.
+  // A shelf link or a search filters the catalogue and should also land the
+  // reader on the shelf itself, not back at the top of the home page.
   useEffect(() => {
-    if (!location.search.includes("category=")) return;
+    if (!location.search.includes("category=") && !location.search.includes("search=")) return;
     const scroll = () => {
       const shelf = document.getElementById("shop");
       if (!shelf) return;

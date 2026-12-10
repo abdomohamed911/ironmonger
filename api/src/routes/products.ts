@@ -74,7 +74,27 @@ export function productsRouter(options: ProductsRouterOptions): Router {
       }
 
       const filter: FilterQuery<ProductDocument> = {};
-      if (query.q) filter.$text = { $search: query.q };
+      if (query.q) {
+        // Mongo's $text matches whole words only, so a shopper typing "skil" or
+        // "pan" got nothing back. Match every word as a prefix of a word in any
+        // searchable field instead, and require all of them to match somewhere.
+        const fields = ["name", "description", "tags", "category", "brand", "material", "slug"];
+        const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        filter.$and = query.q
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 8)
+          .map((term) => {
+            const pattern = new RegExp(`\\b${escape(term)}`, "i");
+            // A three-letter term such as "pan" would otherwise land on any word
+            // that merely starts with it ("panel"), so short terms match the
+            // product's own labels and only longer ones reach the description.
+            const searched = term.length >= 4 ? fields : fields.filter((field) => field !== "description");
+            return {
+              $or: searched.map((field) => ({ [field]: pattern })),
+            } as FilterQuery<ProductDocument>;
+          });
+      }
       if (query.category) filter.category = query.category;
       if (query.brand) filter.brand = query.brand;
       if (query.minPrice !== undefined || query.maxPrice !== undefined) {
