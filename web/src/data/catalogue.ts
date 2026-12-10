@@ -315,7 +315,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "weekender-duffel",
     name: "Weekender Duffel",
     description:
-      "45 litre duffel in waxed canvas with leather handles and a shoulder strap.",
+      "45 litre duffel in waxed canvas with webbing straps and a grab handle, zipped across the top.",
     price: 195,
     category: "Bags",
     art: "duffel",
