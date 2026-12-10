@@ -10,12 +10,14 @@ export function BackToTop() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    // Past the first screen, and not once the footer is in view: at the bottom
-    // of the page the way back is already under the thumb.
+    // Well into the page before it appears: a screen and a quarter down, so it
+    // never shows up for someone who has only nudged the page. It goes again
+    // once the footer is in view, where the way back is already under the thumb.
     const read = () => {
       const footer = document.querySelector(".site-footer");
       const footerNear = footer ? footer.getBoundingClientRect().top < window.innerHeight - 120 : false;
-      setShown(window.scrollY > window.innerHeight && !footerNear);
+      const threshold = Math.max(window.innerHeight * 1.25, 800);
+      setShown(window.scrollY > threshold && !footerNear);
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
