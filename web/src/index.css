@@ -5206,8 +5206,8 @@ main > .category-strip {
    whatever is behind it; a soft halo keeps it legible over the dark bands. */
 .back-top {
   position: fixed;
-  right: 16px;
-  bottom: 20px;
+  right: 6px;
+  top: 50%;
   z-index: 55;
   display: inline-flex;
   flex-direction: column;
@@ -5221,7 +5221,7 @@ main > .category-strip {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translateY(-50%) translateX(6px);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
   /* A quiet paper panel rather than a pill: the ink keeps the same contrast
      over pale sections and over the dark bands, with no glow. */
@@ -5233,7 +5233,7 @@ main > .category-strip {
 .back-top.is-on {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(-50%) translateX(0);
 }
 
 .back-top-arrow {
@@ -5255,17 +5255,8 @@ main > .category-strip {
   outline-offset: 4px;
 }
 
-/* Lift it clear of the sticky buy bar on a product page. */
-body:has(.sticky-buy.is-on) .back-top {
-  bottom: 84px;
-}
-
 @media (min-width: 901px) {
   .back-top {
-    right: 28px;
-    bottom: 28px;
-  }
-  body:has(.sticky-buy.is-on) .back-top {
-    bottom: 96px;
+    right: 14px;
   }
 }
