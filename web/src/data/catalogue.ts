@@ -76,6 +76,8 @@ const OLIVE: ColourOption = { name: "Olive", hex: "#5c6144" };
 const CHARCOAL: ColourOption = { name: "Charcoal", hex: "#3b3d40" };
 const NATURAL: ColourOption = { name: "Natural", hex: "#d9cfba" };
 const TAN: ColourOption = { name: "Tan", hex: "#a97c50" };
+const WHITE: ColourOption = { name: "White", hex: "#ececeb" };
+const YELLOW: ColourOption = { name: "Yellow", hex: "#e8b62c" };
 
 export const CATALOGUE: CatalogueItem[] = [
   {
@@ -116,13 +118,13 @@ export const CATALOGUE: CatalogueItem[] = [
   {
     slug: "stoneware-pour-over-set",
     name: "Stoneware Pour-Over Set",
-    description: "Dripper and 600 ml carafe in matte stoneware. Takes a standard #2 paper filter.",
+    description: "Matte ceramic dripper over a 600 ml glass carafe. Takes a standard #2 paper filter.",
     price: 54,
     category: "Kitchen",
     art: "pourOver",
     stock: 11,
     tags: ["600 ml", "#2 filter", "dishwasher safe"],
-    material: "Matte stoneware",
+    material: "Ceramic and glass",
     colours: [CREAM, CHARCOAL],
     sizes: [{ name: "400 ml", priceDelta: -8 }, { name: "600 ml", priceDelta: 0 }],
     reviews: [
@@ -134,7 +136,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "walnut-cutting-board",
     name: "Walnut Cutting Board",
     description:
-      "End-grain walnut, 40 by 28 cm, with a juice groove and a recessed grip at each end.",
+      "End-grain walnut paddle board, 40 by 28 cm, with a cut-out handle and a rounded edge for scooping.",
     price: 72,
     category: "Kitchen",
     art: "board",
@@ -186,20 +188,20 @@ export const CATALOGUE: CatalogueItem[] = [
   },
   {
     slug: "oak-monitor-riser",
-    name: "Oak Monitor Riser",
+    name: "Aluminium Laptop Riser",
     description:
-      "Solid white oak, 55 by 24 cm, lifting the screen 9 cm. The space underneath takes a full-size keyboard.",
+      "White powder-coated aluminium, 25 by 22 cm, holding a laptop at a fixed angle so the screen sits nearer eye level. The frame is open underneath, so a keyboard still fits on the desk, and the feet are rubber-padded.",
     price: 88,
     category: "Desk",
     art: "riser",
     stock: 8,
-    tags: ["white oak", "55 x 24 cm", "9 cm rise"],
-    material: "Solid white oak",
-    colours: [OAK, WALNUT],
-    sizes: [{ name: "Low, 7 cm", priceDelta: -10 }, { name: "Standard, 9 cm", priceDelta: 0 }, { name: "Tall, 12 cm", priceDelta: 12 }],
+    tags: ["aluminium", "25 x 22 cm", "fixed angle"],
+    material: "White powder-coated aluminium",
+    colours: [WHITE, CHARCOAL],
+    sizes: [{ name: "Standard", priceDelta: 0 }, { name: "Wide, 28 cm", priceDelta: 10 }],
     reviews: [
-      { author: "Karim S.", rating: 5, date: "2026-11-05", title: "Screen at eye level", body: "Shoulders stopped aching in a week. The shelf takes a full keyboard." },
-      { author: "Lena P.", rating: 4, date: "2026-10-15", title: "Slight wobble", body: "Solid piece, but the felt pads need replacing on a glass desk." },
+      { author: "Karim S.", rating: 5, date: "2026-11-05", title: "Screen at eye level", body: "Shoulders stopped aching in a week. My keyboard slides under the frame." },
+      { author: "Lena P.", rating: 4, date: "2026-10-15", title: "Light, not heavy", body: "Aluminium, so it shifts if you knock it. The rubber feet keep it still in normal use." },
     ],
   },
   {
@@ -223,12 +225,12 @@ export const CATALOGUE: CatalogueItem[] = [
   {
     slug: "grid-notebook-a5",
     name: "Grid Notebook, A5",
-    description: "192 pages of 100 gsm dot-grid paper, sewn so it opens flat.",
+    description: "192 pages of 100 gsm grid paper, sewn so it opens flat.",
     price: 16,
     category: "Desk",
     art: "notebook",
     stock: 31,
-    tags: ["A5", "dot grid", "192 pages"],
+    tags: ["A5", "grid", "192 pages"],
     material: "100 gsm paper",
     colours: [INK, RUST, OLIVE],
     sizes: [{ name: "A6", priceDelta: -4 }, { name: "A5", priceDelta: 0 }, { name: "A4", priceDelta: 7 }],
@@ -257,20 +259,20 @@ export const CATALOGUE: CatalogueItem[] = [
   },
   {
     slug: "mechanical-pencil-05",
-    name: "Mechanical Pencil, 0.5 mm",
+    name: "Cedar Pencil Set",
     description:
-      "Brass body, knurled grip, retractable lead sleeve. Takes standard 0.5 mm refills.",
+      "Yellow lacquered cedar pencils with graphite cores and pink erasers, sharpened and ready. The paint is matte, so it grips rather than slides.",
     price: 22,
     category: "Desk",
     art: "pencil",
     stock: 25,
-    tags: ["0.5 mm", "brass", "refillable"],
-    material: "Brass",
-    colours: [BRASS, INK],
-    sizes: [{ name: "0.5 mm", priceDelta: 0 }, { name: "0.7 mm", priceDelta: 0 }],
+    tags: ["cedar", "sharpened", "eraser tipped"],
+    material: "Lacquered cedar",
+    colours: [YELLOW, CREAM],
+    sizes: [{ name: "Set of six", priceDelta: 0 }, { name: "Set of twelve", priceDelta: 8 }],
     reviews: [
-      { author: "Hassan R.", rating: 5, date: "2026-10-30", title: "No wobble", body: "The sleeve does not rattle like the plastic one it replaced." },
-      { author: "Ivy N.", rating: 4, date: "2026-09-14", title: "Weighty", body: "Lovely to draw with, tiring to write a long page." },
+      { author: "Hassan R.", rating: 5, date: "2026-10-30", title: "Sharpens cleanly", body: "The cedar takes a point without crumbling, which the cheap ones never do." },
+      { author: "Ivy N.", rating: 4, date: "2026-09-14", title: "Eraser is soft", body: "Lovely to draw with. The eraser wears down faster than the pencil." },
     ],
   },
   {
@@ -295,7 +297,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "leather-card-wallet",
     name: "Leather Card Wallet",
     description:
-      "Vegetable-tanned leather, four card slots and a note pocket. Darkens with handling.",
+      "Vegetable-tanned leather card holder with stitched edges and an embossed maker mark. Takes a stack of cards and a folded note. Darkens with handling.",
     price: 64,
     category: "Bags",
     art: "wallet",
@@ -313,7 +315,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "weekender-duffel",
     name: "Weekender Duffel",
     description:
-      "45 litre duffel in waxed canvas with a leather base and a detachable shoulder strap.",
+      "45 litre duffel in waxed canvas with leather handles and a shoulder strap.",
     price: 195,
     category: "Bags",
     art: "duffel",
@@ -331,7 +333,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "wool-camp-blanket",
     name: "Wool Camp Blanket",
     description:
-      "Recycled wool, 200 by 140 cm, whipstitched along the edge. Heavy enough to sit on.",
+      "Recycled wool in an oatmeal knit, 200 by 140 cm. Heavy enough to sit on.",
     price: 124,
     category: "Outdoors",
     art: "blanket",
@@ -349,7 +351,7 @@ export const CATALOGUE: CatalogueItem[] = [
     slug: "canvas-rucksack",
     name: "Canvas Rucksack",
     description:
-      "30 litre rucksack in waxed canvas with a leather flap, two side pockets and a padded back panel.",
+      "30 litre rucksack in waxed canvas with leather straps and a buckled flap.",
     price: 148,
     category: "Outdoors",
     art: "rucksack",
@@ -366,13 +368,13 @@ export const CATALOGUE: CatalogueItem[] = [
   {
     slug: "folding-camp-stool",
     name: "Folding Camp Stool",
-    description: "Ash frame with a canvas seat, 32 cm high. Folds flat to 4 cm.",
+    description: "Powder-coated steel frame with a canvas seat, 32 cm high, folding flat for the car boot.",
     price: 58,
     category: "Outdoors",
     art: "stool",
     stock: 0,
     tags: ["ash frame", "32 cm", "folds flat"],
-    material: "Ash and canvas",
+    material: "Steel and canvas",
     colours: [NATURAL, OLIVE],
     sizes: [{ name: "One", priceDelta: 0 }, { name: "Pair", priceDelta: 46 }],
     reviews: [

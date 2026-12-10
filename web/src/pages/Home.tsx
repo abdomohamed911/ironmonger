@@ -66,7 +66,7 @@ export function Home() {
 
   const CATEGORY_BLURB: Record<string, string> = {
     Kitchen: t("Cast iron, carbon steel, stoneware."),
-    Desk: t("Oak, felt, brass."),
+    Desk: t("Felt, brass, cedar."),
     Bags: t("Waxed canvas and bridle leather."),
     Outdoors: t("Wool, ash, enamel."),
   };

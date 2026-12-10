@@ -5,7 +5,7 @@ import { ItemArt } from "./ItemArt";
 
 const SHELVES = [
   { name: "Kitchen", blurb: "Cast iron, carbon steel" },
-  { name: "Desk", blurb: "Oak, felt, brass" },
+  { name: "Desk", blurb: "Felt, brass, cedar" },
   { name: "Bags", blurb: "Waxed canvas, leather" },
   { name: "Outdoors", blurb: "Wool, ash, enamel" },
 ];

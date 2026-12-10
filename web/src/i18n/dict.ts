@@ -128,8 +128,8 @@ export const AR: Record<string, string> = {
   "Nothing matches “{term}”.": "لا شيء يطابق «{term}».",
   "Nothing saved yet. Use Save on any item to keep it here.":
     "لم تحفظ شيئاً بعد. استخدم زر الحفظ على أي قطعة لتبقى هنا.",
-  "Oak, felt, brass.": "بلوط، لباد، نحاس.",
-  "Oak, felt, brass": "بلوط، لباد، نحاس",
+  "Felt, brass, cedar.": "لباد، نحاس، أرز.",
+  "Felt, brass, cedar": "لباد، نحاس، أرز",
   "On offer": "عليه عرض",
   "One finish": "تشطيب واحد",
   "One letter a month: what came off the bench, what is being repaired, and what is nearly gone.":

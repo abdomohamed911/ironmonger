@@ -10,7 +10,7 @@ import { CartIcon, HeartIcon, SearchIcon, UserIcon } from "./icons";
 
 const CATEGORY_LINKS = [
   { name: "Kitchen", blurb: "Cast iron, carbon steel, stoneware" },
-  { name: "Desk", blurb: "Oak, felt, brass" },
+  { name: "Desk", blurb: "Felt, brass, cedar" },
   { name: "Bags", blurb: "Waxed canvas and bridle leather" },
   { name: "Outdoors", blurb: "Wool, ash, enamel" },
 ];
